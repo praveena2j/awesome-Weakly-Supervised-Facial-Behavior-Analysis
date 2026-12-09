@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this survey or its companion bibliography, please cite the published article below."
+type: dataset
+title: "Companion bibliography for Weakly Supervised Learning for Facial Affective Behavior Analysis"
+authors:
+  - family-names: Praveen
+    given-names: R. Gnana
+  - family-names: Cardinal
+    given-names: Patrick
+  - family-names: Granger
+    given-names: Eric
+url: "https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis"
+keywords:
+  - weakly supervised learning
+  - facial expression recognition
+  - action unit recognition
+  - affective computing
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Praveen
+      given-names: R. Gnana
+    - family-names: Cardinal
+      given-names: Patrick
+    - family-names: Granger
+      given-names: Eric
+  title: "Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review"
+  journal: "IEEE Transactions on Affective Computing"
+  year: 2026
+  volume: 17
+  issue: 2
+  start: 1521
+  end: 1543
+  doi: "10.1109/TAFFC.2026.3677128"
+  url: "https://doi.org/10.1109/TAFFC.2026.3677128"
