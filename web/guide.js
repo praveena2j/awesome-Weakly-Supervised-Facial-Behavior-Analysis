@@ -19,7 +19,7 @@ function show(scroll = false) {
       (!filters.get('setting') || r.supervision_setting === filters.get('setting')) &&
       (!filters.get('family') || r.prediction_family === filters.get('family')) &&
       (!filters.get('year') || r.year === filters.get('year')) &&
-      (!filters.has('code') || r.code_url) && (!filters.has('notes') || r.protocol_source_url) &&
+      (!filters.has('code') || r.code_url) && (!filters.has('notes') || r.dataset_notes) &&
       words.every(w => searchText[i].includes(w));
   });
   const n = matches.length, max = Math.max(1,Math.ceil(n/size));

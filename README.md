@@ -10,7 +10,7 @@ R. Gnana Praveen, Patrick Cardinal, and Eric Granger. *Weakly Supervised Learnin
 
 [Published paper](https://doi.org/10.1109/TAFFC.2026.3677128) · [Open-access preprint](https://arxiv.org/abs/2101.09858) · [Read in HTML](https://arxiv.org/html/2101.09858v7) · [BibTeX](survey.bib) · [RIS](survey.ris) · [Citation](#citation)
 
-**13 December 2026** · 110 papers, including 16 from 2026. The index includes training and evaluation notes for 86 papers and 19 implementation links. [Browse the 2026 additions](https://praveena2j.github.io/weak-supervision/?year=2026#library).
+**13 December 2026** · 110 papers, including 16 from 2026. The index includes training and evaluation notes for all 110 papers and 19 implementation links. [Browse the 2026 additions](https://praveena2j.github.io/weak-supervision/?year=2026#library).
 
 [Paper index (CSV)](data/methods.csv) · [JSON](data/methods.json) · [Benchmark data](data/benchmarks.csv) · [Fields and sources](data/README.md)
 
@@ -83,12 +83,12 @@ Start here for multiple instance learning (MIL), temporal localization from sequ
 | Paper | Venue | Year | Code | Task |
 | :--- | :--- | :---: | :---: | :--- |
 | [Disagreement Matters: Exploring Internal Diversification for Redundant Attention in Generic Facial Action Analysis](https://doi.org/10.1109/TAFFC.2023.3286838) | IEEE TAFFC | 2024 | — | AU |
-| [Learning pain from au combinations: A weakly supervised approach via multiple instance learning](https://ieeexplore.ieee.org/document/8887215) | IEEE TAFFC | 2022 | — | Pain |
+| [Learning Pain from Action Unit Combinations: A Weakly Supervised Approach via Multiple Instance Learning](https://ieeexplore.ieee.org/document/8887215) | IEEE TAFFC | 2022 | — | Pain |
 | [Facial Action Unit Detection Using Attention and Relation Learning](https://doi.org/10.1109/TAFFC.2019.2948635) | IEEE TAFFC | 2022 | — | AU |
 | [Lomo: Latent ordinal model for facial analysis in videos](https://ieeexplore.ieee.org/document/7780971) | CVPR | 2016 | — | Expression |
 | [Identifying user-specific facial affects from spontaneous expressions with minimal annotation](https://ieeexplore.ieee.org/abstract/document/7308029) | IEEE TAFFC | 2016 | — | Expression |
 | [Multi-instance Hidden Markov Model for facial expression recognition](https://ieeexplore.ieee.org/document/7163116) | FG | 2015 | — | Expression |
-| [Regularized Multi-Concept MIL for weakly-supervised facial behavior categorization](https://www.upf.edu/documents/8407855/8409953/RMCMIL_BMVC2014.pdf/70cf3e1b-e407-31a7-434f-bbad149c9966) | BMVC | 2014 | — | Expression |
+| [Regularized Multi-Concept MIL for weakly-supervised facial behavior categorization](https://www.bmva-archive.org.uk/bmvc/2014/papers/paper003/index.html) | BMVC | 2014 | — | Expression |
 | [Weakly supervised pain localization using multiple instance learning](https://ieeexplore.ieee.org/document/6553762) | FG | 2013 | — | Pain |
 
 <a id="classification-incomplete"></a>
@@ -155,7 +155,7 @@ Start here for learning with noisy labels, uncertain examples, annotator disagre
 | [Transformer-Augmented Network With Online Label Correction for Facial Expression Recognition](https://doi.org/10.1109/taffc.2023.3285231) | IEEE TAFFC | 2024 | — | Expression |
 | [SNEFER: Stopping the Negative Effect of Noisy Labels Adaptively in Facial Expression Recognition](https://doi.org/10.1109/jsen.2024.3389674) | IEEE Sensors Journal | 2024 | — | Expression |
 | [Focusing on All Refined Attention Regions for Noisy Label Facial Expression Recognition](https://doi.org/10.1109/icme57554.2024.10688109) | ICME | 2024 | — | Expression |
-| [ReCoT: Regularized Co-Training for Facial Action Unit Recognition with Noisy Labels](https://proceedings.bmvc2023.org/102/) | BMVC | 2023 | — | AU |
+| [ReCoT: Regularized Co-Training for Facial Action Unit Recognition with Noisy Labels](https://papers.bmvc2023.cvml.group/0102.pdf) | BMVC | 2023 | — | AU |
 | [Uncertainty-aware Label Distribution Learning for Facial Expression Recognition](https://doi.org/10.1109/wacv56688.2023.00603) | WACV | 2023 | [GitHub](https://github.com/minhnhatvt/label-distribution-learning-fer-tf) | Expression |
 | [LA-Net: Landmark-Aware Learning for Reliable Facial Expression Recognition under Label Noise](https://doi.org/10.1109/iccv51070.2023.01892) | ICCV | 2023 | — | Expression |
 | [TP-FER: An Effective Three-phase Noise-tolerant Recognizer for Facial Expression Recognition](https://doi.org/10.1145/3570329) | ACM TOMM | 2023 | — | Expression |

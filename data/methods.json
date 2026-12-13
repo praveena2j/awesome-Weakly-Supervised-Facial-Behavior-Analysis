@@ -28,7 +28,7 @@
     "protocol_source_url": "https://arxiv.org/html/2101.09858v7"
   },
   {
-    "title": "Learning pain from au combinations: A weakly supervised approach via multiple instance learning",
+    "title": "Learning Pain from Action Unit Combinations: A Weakly Supervised Approach via Multiple Instance Learning",
     "venue": "IEEE TAFFC",
     "year": "2022",
     "prediction_family": "classification",
@@ -36,10 +36,10 @@
     "task": "Pain",
     "paper_url": "https://ieeexplore.ieee.org/document/8887215",
     "code_url": "",
-    "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "dataset_notes": "UNBC-McMaster",
+    "annotation_budget_notes": "Multiple instance learning links AU combinations to pain labels.",
+    "evaluation_protocol_notes": "Check the definition of a pain event and the distinction between sequence and frame targets.",
+    "protocol_source_url": "https://ieeexplore.ieee.org/document/8887215"
   },
   {
     "title": "Regularized Multi-Concept MIL for weakly-supervised facial behavior categorization",
@@ -48,7 +48,7 @@
     "prediction_family": "classification",
     "supervision_setting": "inexact",
     "task": "Expression",
-    "paper_url": "https://www.upf.edu/documents/8407855/8409953/RMCMIL_BMVC2014.pdf/70cf3e1b-e407-31a7-434f-bbad149c9966",
+    "paper_url": "https://www.bmva-archive.org.uk/bmvc/2014/papers/paper003/index.html",
     "code_url": "",
     "dataset_notes": "UNBC-McMaster",
     "annotation_budget_notes": "Video labels for binary pain classification. The review uses OPI = 0 or OPI ≥ 3.",
@@ -121,9 +121,9 @@
     "paper_url": "https://www.sciencedirect.com/science/article/abs/pii/S0167865518304161",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "Unannotated examples supplement a labelled expression set through self-training.",
+    "evaluation_protocol_notes": "Record which samples receive pseudo-labels and how the initial model is trained.",
+    "protocol_source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0167865518304161"
   },
   {
     "title": "Towards Semi-Supervised Deep Facial Expression Recognition With an Adaptive Confidence Margin",
@@ -163,9 +163,9 @@
     "paper_url": "https://link.springer.com/chapter/10.1007/978-3-030-58592-1_1",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "Margin-Mix combines semi-supervised training with sample mixing.",
+    "evaluation_protocol_notes": "Keep the size and identity of the labelled subset fixed across methods.",
+    "protocol_source_url": "https://link.springer.com/chapter/10.1007/978-3-030-58592-1_1"
   },
   {
     "title": "Rethinking Pseudo-Labeling for Semi-Supervised Facial Expression Recognition With Contrastive Self-Supervised Learning",
@@ -176,10 +176,10 @@
     "task": "Expression",
     "paper_url": "https://ieeexplore.ieee.org/abstract/document/10121455",
     "code_url": "",
-    "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "dataset_notes": "RAF-DB; FERPlus; AffectNet",
+    "annotation_budget_notes": "Contrastive learning supports pseudo-label assignment.",
+    "evaluation_protocol_notes": "Record the unlabelled pool, pseudo-label rule and number of labelled samples.",
+    "protocol_source_url": "https://ieeexplore.ieee.org/abstract/document/10121455"
   },
   {
     "title": "Semi-supervised facial expression recognition using reduced spatial features and Deep Belief Networks",
@@ -191,9 +191,9 @@
     "paper_url": "https://www.sciencedirect.com/science/article/abs/pii/S0925231219311579",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "A semi-supervised deep belief network uses reduced spatial features.",
+    "evaluation_protocol_notes": "Match the representation and the amount of supervision when choosing a baseline.",
+    "protocol_source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0925231219311579"
   },
   {
     "title": "Exploiting Sparsity and Co-occurrence Structure for Action Unit Recognition",
@@ -205,9 +205,9 @@
     "paper_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7163081",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "The model uses sparsity and patterns of AU co-occurrence.",
+    "evaluation_protocol_notes": "Check which labels are observed and whether the same AUs are scored.",
+    "protocol_source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7163081"
   },
   {
     "title": "Multi-label learning with missing labels for image annotation and facial action unit recognition",
@@ -219,9 +219,9 @@
     "paper_url": "https://www.sciencedirect.com/science/article/abs/pii/S0031320315000412",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "The multi-label learner accounts for missing target entries.",
+    "evaluation_protocol_notes": "Report the missing-label mask separately for the AU and image annotation tasks.",
+    "protocol_source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0031320315000412"
   },
   {
     "title": "Facial action unit recognition under incomplete data based on multi-label learning with missing labels",
@@ -233,9 +233,9 @@
     "paper_url": "https://www.sciencedirect.com/science/article/abs/pii/S0031320316301583",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "The AU label matrix has missing entries.",
+    "evaluation_protocol_notes": "Distinguish individually missing AU labels from completely unlabelled images.",
+    "protocol_source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0031320316301583"
   },
   {
     "title": "Handling missing labels and class imbalance challenges simultaneously for facial action unit recognition",
@@ -247,9 +247,9 @@
     "paper_url": "https://link.springer.com/article/10.1007/s11042-018-6836-1",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "Both incomplete labels and class imbalance affect AU training.",
+    "evaluation_protocol_notes": "Match the masking rule and per-AU positive rates.",
+    "protocol_source_url": "https://link.springer.com/article/10.1007/s11042-018-6836-1"
   },
   {
     "title": "Expression-assisted facial action unit recognition under incomplete AU annotation",
@@ -261,9 +261,9 @@
     "paper_url": "https://www.sciencedirect.com/science/article/abs/pii/S0031320316301765",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "Expression annotations complement partial AU labels.",
+    "evaluation_protocol_notes": "Report the availability of both types of labels in each training fold.",
+    "protocol_source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0031320316301765"
   },
   {
     "title": "Dual Semi-Supervised Learning for Facial Action Unit Recognition",
@@ -275,9 +275,9 @@
     "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/view/4909",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "AU recognition and face synthesis act as paired tasks.",
+    "evaluation_protocol_notes": "Separate within-dataset and cross-dataset AU detection from image synthesis results.",
+    "protocol_source_url": "https://ojs.aaai.org/index.php/AAAI/article/view/4909"
   },
   {
     "title": "Deep Facial Action Unit Recognition From Partially Labeled Data",
@@ -289,9 +289,9 @@
     "paper_url": "https://openaccess.thecvf.com/content_iccv_2017/html/Wu_Deep_Facial_Action_ICCV_2017_paper.html",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "AU labels are available for a subset of the training data.",
+    "evaluation_protocol_notes": "Match label availability and the classifier used on the learned features.",
+    "protocol_source_url": "https://openaccess.thecvf.com/content_iccv_2017/html/Wu_Deep_Facial_Action_ICCV_2017_paper.html"
   },
   {
     "title": "Multi-label Co-regularization for Semi-supervised Facial Action Unit Recognition",
@@ -442,10 +442,10 @@
     "task": "Expression",
     "paper_url": "https://dl.acm.org/doi/abs/10.1145/2993148.2993165",
     "code_url": "",
-    "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "dataset_notes": "FER+",
+    "annotation_budget_notes": "Each face receives multiple crowd annotations.",
+    "evaluation_protocol_notes": "Compare majority voting with methods that use the full distribution of votes.",
+    "protocol_source_url": "https://dl.acm.org/doi/abs/10.1145/2993148.2993165"
   },
   {
     "title": "Facial Expression Recognition with Inconsistently Annotated Datasets",
@@ -471,9 +471,9 @@
     "paper_url": "https://www.sciencedirect.com/science/article/abs/pii/S0167865522003105",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "The model addresses annotation ambiguity and noise in expression data.",
+    "evaluation_protocol_notes": "Check how noise is identified and whether ambiguous examples are retained.",
+    "protocol_source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0167865522003105"
   },
   {
     "title": "Learn from All: Erasing Attention Consistency for Noisy Label Facial Expression Recognition",
@@ -498,10 +498,10 @@
     "task": "Expression",
     "paper_url": "https://openaccess.thecvf.com/content_cvpr_2017/html/Li_Reliable_Crowdsourcing_and_CVPR_2017_paper.html",
     "code_url": "",
-    "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "dataset_notes": "RAF-DB; SFEW; CK+",
+    "annotation_budget_notes": "Crowd annotations provide facial expression targets.",
+    "evaluation_protocol_notes": "Keep basic and compound expression evaluations separate.",
+    "protocol_source_url": "https://openaccess.thecvf.com/content_cvpr_2017/html/Li_Reliable_Crowdsourcing_and_CVPR_2017_paper.html"
   },
   {
     "title": "Learning Facial Action Units From Web Images With Scalable Weakly Supervised Clustering",
@@ -513,9 +513,9 @@
     "paper_url": "https://openaccess.thecvf.com/content_cvpr_2018/html/Zhao_Learning_Facial_Action_CVPR_2018_paper.html",
     "code_url": "https://github.com/zkl20061823/WSC",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "Web images provide noisy labels for AU learning.",
+    "evaluation_protocol_notes": "Record label refinement and the rule used to exclude outliers.",
+    "protocol_source_url": "https://openaccess.thecvf.com/content_cvpr_2018/html/Zhao_Learning_Facial_Action_CVPR_2018_paper.html"
   },
   {
     "title": "Recognition of Action Units in the Wild with Deep Nets and a New Global-Local Loss",
@@ -526,10 +526,10 @@
     "task": "AU",
     "paper_url": "https://ieeexplore.ieee.org/document/8237690",
     "code_url": "",
-    "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "dataset_notes": "EmotioNet",
+    "annotation_budget_notes": "The global and local loss addresses AU learning in the wild.",
+    "evaluation_protocol_notes": "Compare the same challenge track and annotation source.",
+    "protocol_source_url": "https://ieeexplore.ieee.org/document/8237690"
   },
   {
     "title": "ReCoT: Regularized Co-Training for Facial Action Unit Recognition with Noisy Labels",
@@ -538,12 +538,12 @@
     "prediction_family": "classification",
     "supervision_setting": "inaccurate",
     "task": "AU",
-    "paper_url": "https://proceedings.bmvc2023.org/102/",
+    "paper_url": "https://papers.bmvc2023.cvml.group/0102.pdf",
     "code_url": "",
     "dataset_notes": "EmotioNet; BP4D; DISFA",
     "annotation_budget_notes": "Clean AU annotations combined with noisy AU labels; multiple settings.",
     "evaluation_protocol_notes": "Consult the original paper for the clean/noisy split and external-data setup.",
-    "protocol_source_url": "https://proceedings.bmvc2023.org/102/"
+    "protocol_source_url": "https://papers.bmvc2023.cvml.group/0102.pdf"
   },
   {
     "title": "From Emotions to Action Units with Hidden and Semi-Hidden-Task Learning",
@@ -597,9 +597,9 @@
     "paper_url": "https://ieeexplore.ieee.org/abstract/document/8472814",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "Expression information and domain knowledge guide AU recognition.",
+    "evaluation_protocol_notes": "Report any direct AU supervision separately from the expression labels.",
+    "protocol_source_url": "https://ieeexplore.ieee.org/abstract/document/8472814"
   },
   {
     "title": "Classifier Learning With Prior Probabilities for Facial Action Unit Recognition",
@@ -666,10 +666,10 @@
     "task": "Expression / AU",
     "paper_url": "https://arxiv.org/abs/2304.00058",
     "code_url": "",
-    "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "dataset_notes": "BP4D; DISFA",
+    "annotation_budget_notes": "CLEF uses image and text pairs for representation learning.",
+    "evaluation_protocol_notes": "Separate AU detection from downstream expression recognition and record fine-tuning labels.",
+    "protocol_source_url": "https://arxiv.org/abs/2304.00058"
   },
   {
     "title": "Multi-Instance Dynamic Ordinal Random Fields for Weakly-Supervised Pain Intensity Estimation",
@@ -681,9 +681,9 @@
     "paper_url": "https://link.springer.com/chapter/10.1007/978-3-319-54184-6_11",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "Multiple instance learning connects coarse pain intensity to a sequence of latent ordinal states.",
+    "evaluation_protocol_notes": "Match the bag definition and pain scale when comparing frame estimates.",
+    "protocol_source_url": "https://link.springer.com/chapter/10.1007/978-3-319-54184-6_11"
   },
   {
     "title": "Deep Weakly Supervised Domain Adaptation for Pain Localization in Videos",
@@ -722,10 +722,10 @@
     "task": "Expression",
     "paper_url": "https://dl.acm.org/doi/abs/10.1145/3242969.3264981",
     "code_url": "",
-    "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "dataset_notes": "EmotiW 2018",
+    "annotation_budget_notes": "Video-level engagement targets supervise multiple instance regression.",
+    "evaluation_protocol_notes": "Check validation and test MSE separately. Engagement is a related affective task.",
+    "protocol_source_url": "https://dl.acm.org/doi/abs/10.1145/3242969.3264981"
   },
   {
     "title": "Multi-Instance Dynamic Ordinal Random Fields for Weakly Supervised Facial Behavior Analysis",
@@ -765,9 +765,9 @@
     "paper_url": "https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Zhao_Facial_Expression_Intensity_CVPR_2016_paper.html",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "Ordinal relations constrain intensity estimates with limited direct labels.",
+    "evaluation_protocol_notes": "Record how ordering constraints are obtained and which intensity levels are annotated.",
+    "protocol_source_url": "https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Zhao_Facial_Expression_Intensity_CVPR_2016_paper.html"
   },
   {
     "title": "Weakly-Supervised Deep Convolutional Neural Network Learning for Facial Action Unit Intensity Estimation",
@@ -821,9 +821,9 @@
     "paper_url": "https://ieeexplore.ieee.org/abstract/document/8867879",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "Semi-supervised training estimates intensities for multiple AUs together.",
+    "evaluation_protocol_notes": "Match the AU list, labelled fraction and scale before averaging intensity errors.",
+    "protocol_source_url": "https://ieeexplore.ieee.org/abstract/document/8867879"
   },
   {
     "title": "Deep Facial Action Unit Recognition and Intensity Estimation from Partially Labelled Data",
@@ -835,9 +835,9 @@
     "paper_url": "https://ieeexplore.ieee.org/document/8705351",
     "code_url": "",
     "dataset_notes": "",
-    "annotation_budget_notes": "",
-    "evaluation_protocol_notes": "",
-    "protocol_source_url": ""
+    "annotation_budget_notes": "Only a subset of images carries AU occurrence or intensity labels.",
+    "evaluation_protocol_notes": "Distinguish supervised and semi-supervised settings and evaluate occurrence and intensity separately.",
+    "protocol_source_url": "https://ieeexplore.ieee.org/document/8705351"
   },
   {
     "title": "Semi-supervised Facial Action Unit Intensity Estimation with Contrastive Learning",
