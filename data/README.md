@@ -1,6 +1,6 @@
 # Method index
 
-`methods.csv` and `methods.json` contain the same 61 selected bibliography entries. Filter by prediction family, supervision setting, task, venue, or year.
+`methods.csv` and `methods.json` contain the same 110 selected bibliography entries. Filter by prediction family, supervision setting, task, venue, or year.
 
 Each entry includes its paper URL and any implementation link recorded in the README. An empty code URL means the index has not recorded a link. Dataset, annotation-budget, and evaluation-protocol notes are populated only where their supporting source is provided. Empty notes mean those details have not been extracted; they do not describe the paper's capabilities.
 
@@ -20,4 +20,23 @@ The index is a reading aid. It does not rank methods or claim complete literatur
 | evaluation_protocol_notes | Details needed to interpret that setting |
 | protocol_source_url | Source for the extracted protocol notes |
 
-Source: the companion README and the linked original papers, with taxonomy from [Praveen et al., IEEE TAFFC 2026](https://doi.org/10.1109/TAFFC.2026.3677128).
+The companion README and original studies follow the taxonomy from [Praveen et al., IEEE TAFFC 2026](https://doi.org/10.1109/TAFFC.2026.3677128).
+
+## Evidence and coverage
+
+The December 2026 update retains 61 earlier entries and adds 49 studies. Candidate discovery used [OpenAlex](https://openalex.org/) title and abstract searches for facial expression recognition, action units and facial affect. We also used conference proceedings and publisher records. DOI links identify the source articles. Publication years follow the proceedings or journal issue when available. Three additions are listed by preprint ID.
+
+This is a selective reading list. A protocol note may draw on a paper's abstract or the review's comparison tables. Notes indicate what to check when matching experiments. The dataset field includes only selected named datasets. Missing fields mean a detail was not recorded. Repository links point to implementation files, with no guarantee of reproducibility.
+
+## Benchmark data
+
+[CSV](benchmarks.csv) and [JSON](benchmarks.json) contain 24 reported values. Each record identifies the dataset, method, task, supervision setting, metric and value. The protocol field describes a specific setting. The source field and URL identify the table. The paper URL identifies the original method. These values have not been remeasured.
+
+- [Review, Tables II to IV](https://arxiv.org/html/2101.09858v7) for natural expression label uncertainty, AU detection with external images and pain intensity regression.
+- [Li et al., ICCV 2023, Table 1](https://openaccess.thecvf.com/content/ICCV2023/papers/Li_Knowledge-Spreader_Learning_Semi-Supervised_Facial_Action_Dynamics_by_Consistifying_Knowledge_Granularity_ICCV_2023_paper.pdf) for AU detection under two keyframe budgets.
+
+## Update the interactive guide
+
+1. Edit the matching CSV and JSON files together, retaining the same field order and string values. Add a source for each protocol note and verify any code link. Update the matching README section, coverage figures and date in the site template.
+2. Run `python3 scripts/build.py build` from the repository root with Python 3.9 or newer. The builder checks parity, unique paper links, benchmark references and HTTPS URLs. It generates a static site with all records embedded, so visitors can browse the bibliography without an external API.
+3. Publish the output files to the `weak-supervision/` directory of the [personal site](https://github.com/praveena2j/praveena2j.github.io). The published guide is [here](https://praveena2j.github.io/weak-supervision/).

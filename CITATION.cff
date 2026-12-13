@@ -5,25 +5,36 @@ title: "Companion bibliography for Weakly Supervised Learning for Facial Affecti
 authors:
   - family-names: Praveen
     given-names: R. Gnana
+    orcid: "https://orcid.org/0000-0002-4698-9198"
   - family-names: Cardinal
     given-names: Patrick
+    orcid: "https://orcid.org/0009-0000-9439-9910"
   - family-names: Granger
     given-names: Eric
-url: "https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis"
+    orcid: "https://orcid.org/0000-0001-6116-7945"
+url: "https://praveena2j.github.io/weak-supervision/"
+repository-code: "https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis"
 keywords:
   - weakly supervised learning
   - facial expression recognition
   - action unit recognition
   - affective computing
+  - semi-supervised learning
+  - label noise
+  - pain intensity estimation
+  - vision-language models
 preferred-citation:
   type: article
   authors:
     - family-names: Praveen
       given-names: R. Gnana
+      orcid: "https://orcid.org/0000-0002-4698-9198"
     - family-names: Cardinal
       given-names: Patrick
+      orcid: "https://orcid.org/0009-0000-9439-9910"
     - family-names: Granger
       given-names: Eric
+      orcid: "https://orcid.org/0000-0001-6116-7945"
   title: "Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review"
   journal: "IEEE Transactions on Affective Computing"
   year: 2026

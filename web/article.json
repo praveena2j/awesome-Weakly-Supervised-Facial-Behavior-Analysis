@@ -1,0 +1,63 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://doi.org/10.1109/TAFFC.2026.3677128",
+  "name": "Weakly Supervised Learning for Facial Affective Behavior Analysis: A Review",
+  "url": "https://praveena2j.github.io/weak-supervision/",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "R. Gnana Praveen",
+      "sameAs": "https://orcid.org/0000-0002-4698-9198"
+    },
+    {
+      "@type": "Person",
+      "name": "Patrick Cardinal",
+      "sameAs": "https://orcid.org/0009-0000-9439-9910"
+    },
+    {
+      "@type": "Person",
+      "name": "Eric Granger",
+      "sameAs": "https://orcid.org/0000-0001-6116-7945"
+    }
+  ],
+  "datePublished": "2026-04",
+  "isPartOf": {
+    "@type": "PublicationIssue",
+    "issueNumber": "2",
+    "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "17",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "IEEE Transactions on Affective Computing"
+      }
+    }
+  },
+  "pageStart": "1521",
+  "pageEnd": "1543",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.1109/TAFFC.2026.3677128"
+  },
+  "sameAs": [
+    "https://arxiv.org/abs/2101.09858",
+    "https://espace2.etsmtl.ca/id/eprint/33679/"
+  ],
+  "subjectOf": {
+    "@type": "CreativeWork",
+    "name": "Companion bibliography and research resources",
+    "url": "https://github.com/praveena2j/awesome-Weakly-Supervised-Facial-Behavior-Analysis"
+  },
+  "mainEntityOfPage": "https://praveena2j.github.io/weak-supervision/",
+  "isAccessibleForFree": true,
+  "keywords": [
+    "weakly supervised learning",
+    "facial expression recognition",
+    "action unit detection",
+    "pain intensity estimation",
+    "noisy labels",
+    "vision-language models"
+  ]
+}

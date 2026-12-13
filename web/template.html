@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%TITLE%% | IEEE TAFFC 2026</title>
+<meta name="description" content="Choose baselines for facial expression recognition, action unit detection and pain intensity estimation. Compare sparse, noisy, coarse and indirect labels with the IEEE TAFFC review.">
+<link rel="canonical" href="%%SITE%%">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="guide.css">
+<meta property="og:title" content="%%TITLE%%">
+<meta property="og:description" content="Find papers by label availability, task and dataset. Check benchmark protocols and download the field guide.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="%%SITE%%">
+<meta property="og:image" content="%%SITE%%preview.png">
+<meta property="og:image:alt" content="Illustrated guide to four forms of supervision for facial analysis">
+<meta name="citation_title" content="%%TITLE%%">
+<meta name="citation_author" content="Praveen, R. Gnana">
+<meta name="citation_author" content="Cardinal, Patrick">
+<meta name="citation_author" content="Granger, Eric">
+<meta name="citation_journal_title" content="IEEE Transactions on Affective Computing">
+<meta name="citation_publication_date" content="2026/04">
+<meta name="citation_volume" content="17">
+<meta name="citation_issue" content="2">
+<meta name="citation_firstpage" content="1521">
+<meta name="citation_lastpage" content="1543">
+<meta name="citation_doi" content="10.1109/TAFFC.2026.3677128">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2101.09858">
+<script type="application/ld+json">%%SCHEMA%%</script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#library">Skip to papers</a>
+<header><div class="wrap nav"><a class="logo" href="#top"><img alt="" src="mark.svg" width="30" height="30">Facial affect research</a>
+<nav aria-label="On this page"><a href="#library">Papers</a><a href="#benchmarks">Benchmarks</a><a href="#tutorial">Tutorial</a><a href="#cite">Cite</a><a href="%%REPO%%">GitHub ↗</a></nav></div></header>
+<main id="top">
+<div class="hero"><div class="wrap intro">
+<div><p class="eyebrow">IEEE Transactions on Affective Computing &nbsp; / &nbsp; 2026</p>
+<h1>Weakly Supervised Learning for Facial Affective Behavior Analysis<span>: A Review</span></h1>
+<p class="by"><a href="https://praveena2j.github.io/">R. Gnana Praveen</a> · <a href="https://orcid.org/0009-0000-9439-9910">Patrick Cardinal</a> · <a href="https://orcid.org/0000-0001-6116-7945">Eric Granger</a></p>
+<p class="dek">Choose a baseline for facial expression recognition, action unit detection or intensity estimation using the annotations you have.</p>
+<div class="actions"><a class="btn solid" href="https://arxiv.org/html/2101.09858v7">Read the review ↗</a><a class="btn" href="field-guide.pdf">Field guide ↓</a><a href="#cite">Cite</a></div>
+</div>
+<aside><h2>What labels do you have?</h2><p class="quiet">Select a training signal to find relevant papers.</p>
+%%STRIPS%%
+</aside></div></div>
+<div class="wrap">
+<section id="library">
+<div class="row"><div><p class="eyebrow">01 &nbsp;/&nbsp; Bibliography</p><h2>Find a paper</h2></div><div class="actions"><a href="methods.csv" download>All papers ↓</a><button id="export" type="button" hidden>Filtered CSV ↓</button></div></div>
+<p class="quiet">%%COUNT%% papers · Updated <time datetime="2026-12-13">13 December 2026</time> · Includes selected work published after the review.</p>
+<form id="filters" hidden>
+<div class="searchrow"><label class="search"><span>Search</span><input type="search" name="q" placeholder="Paper, method, dataset or venue" autocomplete="off"></label>
+<label>Task<select name="task"><option value="">All tasks</option><option value="Expression">Expression</option><option value="AU">Action unit</option><option value="Pain">Pain</option></select></label>
+<label>Supervision<select name="setting"><option value="">All labels</option><option value="inexact">Inexact</option><option value="incomplete">Incomplete</option><option value="inaccurate">Inaccurate</option><option value="indirect">Indirect</option></select></label>
+<label>Prediction<select name="family"><option value="">Both types</option><option value="classification">Classification</option><option value="regression">Regression</option></select></label>
+<label>Year<select name="year"><option value="">All years</option>%%YEARS%%</select></label></div>
+<div class="choices"><label><input type="checkbox" name="code" value="1"> With code</label><label><input type="checkbox" name="notes" value="1"> With protocol notes</label><button id="reset" type="reset">Clear filters</button><button type="button" id="share">Copy link</button></div>
+</form>
+<div class="row summary"><strong id="count" role="status">%%COUNT%% papers</strong><span>Expand a title for study details</span></div>
+<noscript>All papers are listed below. Enable JavaScript to filter or export a subset.</noscript>
+<div id="list">%%PAPERS%%</div>
+<p id="empty" hidden>No matching papers. Try a shorter search or clear a filter.</p>
+<div class="pager" hidden><button class="btn" id="prev">← Previous</button><span id="page"></span><button class="btn" id="next">Next →</button></div>
+<p class="quiet small">The index assigns one primary setting per entry. A paper can combine several. Dataset notes are selective. Check the original study for its exact split, label budget and use of extra training data. <a href="%%REPO%%/issues/new">Suggest a paper or correction ↗</a></p>
+</section>
+<section id="benchmarks"><div class="row"><div><p class="eyebrow">02 &nbsp;/&nbsp; Reported results</p><h2>Compare protocols</h2></div><a href="benchmarks.csv" download>Results CSV ↓</a></div>
+<p class="quiet">These are published results. Match the task, participants, training data and metric before comparing two scores.</p>
+<div id="tabs" class="actions" hidden>%%TABS%%</div>
+%%BENCH%%
+<p class="small quiet">Higher F1, accuracy, Pearson correlation (PCC) and intraclass correlation (ICC) indicate better performance within a matched protocol. Lower mean absolute error (MAE) is better. Values come from the linked tables and have not been independently reproduced.</p>
+</section>
+<section id="tutorial">
+<p class="eyebrow">03 &nbsp;/&nbsp; Practical tutorial</p><h2>Design a fair comparison</h2>
+<p class="dek">Suppose you can label two frames in every hundred on DISFA. The first decision is what your model should predict.</p>
+<div class="cases"><article><h3>Is an action unit present?</h3><p>For detection, <a href="%%KS%%">Knowledge-Spreader</a> samples keyframes at regular intervals and uses neighbouring frames during training. At a 2% budget, start with one frame in 50. Report the AU list, the threshold for presence and how you averaged F1.</p></article>
+<article><h3>How strong is the action?</h3><p>For intensity, <a href="%%SC%%">Sanchez et al.</a> randomly label 2% of frames. Preserve the rating scale and the three subject-independent folds on DISFA. Report ICC(3,1) and MAE. A detection F1 cannot answer this question.</p></article>
+<article><h3>What if labels disagree?</h3><p>Keep uncertainty separate from missingness. <a href="%%RECOT%%">ReCoT</a> models clean and noisy AU labels. Record how each group was defined and how many annotations were verified. An absent annotation should not automatically become a negative example.</p></article></div>
+<p>For a new experiment, fix the subject split and labelled sample IDs first. Train a supervised baseline on that subset, then change only the source of additional supervision. Report variation across sampling seeds.</p>
+<div class="actions"><a href="%%REPO%%/blob/main/guide/action-units.md">Read the AU walkthrough ↗</a><a href="field-guide.pdf">Printable guide ↓</a><a href="taxonomy.svg" download>Taxonomy SVG ↓</a></div>
+</section>
+<section id="cite"><p class="eyebrow">04 &nbsp;/&nbsp; Citation</p><h2>Cite the review</h2>
+<p>Use the review for its taxonomy or synthesis. Cite the original studies for individual methods and results.</p>
+<p class="reference">R. Gnana Praveen, Patrick Cardinal and Eric Granger. <em>%%TITLE%%.</em> IEEE Transactions on Affective Computing, 17(2), 1521–1543, 2026. <a href="%%DOI%%">doi.org/10.1109/TAFFC.2026.3677128</a></p>
+<div class="actions"><button class="btn" id="copy" hidden>Copy BibTeX</button><a href="survey.bib" download>BibTeX ↓</a><a href="survey.ris" download>RIS ↓</a><a href="https://arxiv.org/abs/2101.09858">arXiv ↗</a></div>
+<details><summary>View BibTeX</summary><pre id="bib">%%BIB%%</pre></details>
+</section></div></main>
+<footer><div class="wrap row"><a href="https://praveena2j.github.io/">R. Gnana Praveen</a><a href="%%REPO%%">Source and bibliography ↗</a><a href="#top">Back to top ↑</a></div></footer>
+<script id="records" type="application/json">%%RECORDS%%</script>
+</body></html>
