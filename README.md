@@ -10,11 +10,19 @@ R. Gnana Praveen, Patrick Cardinal, and Eric Granger. *Weakly Supervised Learnin
 
 [Published paper](https://doi.org/10.1109/TAFFC.2026.3677128) · [Open-access preprint](https://arxiv.org/abs/2101.09858) · [Read in HTML](https://arxiv.org/html/2101.09858v7) · [BibTeX](survey.bib) · [RIS](survey.ris) · [Citation](#citation)
 
-**13 December 2026** · 110 papers, including 16 from 2026. The index includes training and evaluation notes for all 110 papers and 19 implementation links. [Browse the 2026 additions](https://praveena2j.github.io/weak-supervision/?year=2026#library).
+**14 December 2026** · 110 papers, including 16 from 2026. The index includes training and evaluation notes for all 110 papers and 19 implementation links. [Browse the 2026 additions](https://praveena2j.github.io/weak-supervision/?year=2026#library).
 
 [Paper index (CSV)](data/methods.csv) · [JSON](data/methods.json) · [Benchmark data](data/benchmarks.csv) · [Fields and sources](data/README.md)
 
 [![Four forms of weak supervision with example tasks, from clip labels to proxy signals](guide/taxonomy.svg)](https://praveena2j.github.io/weak-supervision/)
+
+## Research tools
+
+[Find a baseline](https://praveena2j.github.io/weak-supervision/#tools) · [Compare datasets](https://praveena2j.github.io/weak-supervision/#dataset-comparison) · [Check a pair of results](https://praveena2j.github.io/weak-supervision/#protocol-check) · [Watch the three-minute walkthrough](https://praveena2j.github.io/weak-supervision/#walkthrough)
+
+Which approach fits a 2% label budget on DISFA? Compare sparse keyframes for detection with random frames for intensity estimation. Select papers across multiple filters to download BibTeX, or export a LaTeX table for records with matching protocols. [All study references](data/studies.bib) and the [survey citation](survey.bib) are available separately.
+
+**Reading guides** · [Facial expressions](https://praveena2j.github.io/weak-supervision/facial-expression-recognition/) · [Action units](https://praveena2j.github.io/weak-supervision/action-unit-detection/) · [Noisy labels](https://praveena2j.github.io/weak-supervision/noisy-labels/) · [Pain estimation](https://praveena2j.github.io/weak-supervision/pain-estimation/) · [Datasets](https://praveena2j.github.io/weak-supervision/datasets/) · [Benchmarks](https://praveena2j.github.io/weak-supervision/benchmarks/) · [Recent advances](https://praveena2j.github.io/weak-supervision/recent-advances/)
 
 ## Contents
 

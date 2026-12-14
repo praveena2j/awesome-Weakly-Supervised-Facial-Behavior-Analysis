@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.540 --> 00:00:03.756
+You can afford to label just
+two frames in every hundred.
+
+00:00:04.094 --> 00:00:07.795
+Which facial analysis baseline
+would give you a fair comparison?
+
+00:00:08.684 --> 00:00:13.216
+This interactive companion to the
+review brings together 110 papers.
+
+00:00:13.555 --> 00:00:17.889
+Use it to find methods that fit your experiments
+and check how their results were measured.
+
+00:00:18.778 --> 00:00:22.041
+One label for a whole clip
+gives inexact supervision.
+
+00:00:22.380 --> 00:00:25.512
+A few labelled frames give
+incomplete supervision.
+
+00:00:25.850 --> 00:00:31.152
+Noisy annotations are inaccurate. A related
+task can provide indirect supervision.
+
+00:00:32.041 --> 00:00:34.302
+Let’s work through an example on DISFA.
+
+00:00:34.641 --> 00:00:39.477
+In the baseline finder, choose action unit
+detection, then select sparse keyframes.
+
+00:00:39.815 --> 00:00:42.776
+The question here is whether
+a facial movement occurs.
+
+00:00:43.664 --> 00:00:48.814
+Knowledge-Spreader uses regularly spaced
+keyframes and learns from unlabelled neighbours.
+
+00:00:49.153 --> 00:00:53.173
+For a 2% budget, that means
+labelling one frame in every 50.
+
+00:00:54.062 --> 00:00:56.492
+Now switch to intensity estimation.
+
+00:00:56.830 --> 00:01:03.003
+Sánchez and colleagues randomly sampled 2% of
+the frames and rated how strong each action was.
+
+00:01:03.341 --> 00:01:06.667
+The same budget can support two
+very different experiments.
+
+00:01:07.556 --> 00:01:10.777
+For detection, F1 balances precision and recall.
+
+00:01:11.116 --> 00:01:14.402
+For intensity, look at agreement
+and mean absolute error.
+
+00:01:14.741 --> 00:01:17.821
+You can’t rank those scores
+against detection F1.
+
+00:01:18.710 --> 00:01:23.096
+To find the underlying studies, open
+the bibliography and search for DISFA.
+
+00:01:23.434 --> 00:01:27.264
+Set the task to action unit and
+choose incomplete supervision.
+
+00:01:28.153 --> 00:01:31.971
+Expand a paper to see its annotation
+budget and evaluation notes.
+
+00:01:32.309 --> 00:01:36.915
+Follow the source link to confirm the sampling
+rule and which participants were held out.
+
+00:01:37.804 --> 00:01:42.196
+Select the studies that match your
+question and export their BibTeX records.
+
+00:01:42.535 --> 00:01:45.793
+Copy the link to share your current
+filters with a collaborator.
+
+00:01:46.682 --> 00:01:50.250
+For an expression recognition
+study, compare the datasets first.
+
+00:01:50.588 --> 00:01:55.557
+These experiments use seven classes
+on RAF-DB and eight on FER Plus.
+
+00:01:55.896 --> 00:01:58.656
+Keep their accuracy scores in separate tables.
+
+00:01:59.545 --> 00:02:03.372
+Back on DISFA, look at these two
+detection results for Knowledge-Spreader.
+
+00:02:03.710 --> 00:02:09.740
+The reported F1 rises from 52.8 to
+56.9 as the label budget changes.
+
+00:02:10.628 --> 00:02:13.516
+Select the two results in the comparison tool.
+
+00:02:13.854 --> 00:02:19.216
+Even with the same dataset and method, one
+experiment uses more than twice as many labels.
+
+00:02:19.555 --> 00:02:22.190
+This comparison tells you
+about the label budget.
+
+00:02:23.079 --> 00:02:26.391
+Now select two methods on the same RAF-DB split.
+
+00:02:26.729 --> 00:02:31.551
+Check the details in both source papers,
+then download a LaTeX table for your draft.
+
+00:02:32.440 --> 00:02:36.347
+The guide also includes selected
+papers published after the review.
+
+00:02:36.686 --> 00:02:40.990
+Use the year filter to find recent work,
+or narrow the list to papers with code.
+
+00:02:41.879 --> 00:02:45.139
+Cite the original studies for
+their methods and scores.
+
+00:02:45.478 --> 00:02:51.077
+If you use the taxonomy or the synthesis across
+studies, the review’s citation is available here.
+
+00:02:51.966 --> 00:02:57.762
+Start with your training labels, choose the prediction
+you need, and check the protocol before comparing results.

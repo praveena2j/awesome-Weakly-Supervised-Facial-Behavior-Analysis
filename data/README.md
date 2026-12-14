@@ -40,3 +40,13 @@ This is a selective reading list. A protocol note may draw on a paper's abstract
 1. Edit the matching CSV and JSON files together, retaining the same field order and string values. Add a source for each protocol note and verify any code link. Update the matching README section, coverage figures and date in the site template.
 2. Run `python3 scripts/build.py build` from the repository root with Python 3.9 or newer. The builder checks parity, unique paper links, benchmark references and HTTPS URLs. It generates a static site with all records embedded, so visitors can browse the bibliography without an external API.
 3. Publish the output files to the `weak-supervision/` directory of the [personal site](https://github.com/praveena2j/praveena2j.github.io). The published guide is [here](https://praveena2j.github.io/weak-supervision/).
+
+## Citation exports and research tools
+
+[studies.bib](studies.bib) contains one record per indexed paper. The entries draw on Crossref, the linked proceedings, and arXiv. Conference years follow the listed editions. Check the source before submitting a manuscript. For a new entry, include a unique lowercase alphanumeric key, a URL matching the paper URL, and one blank line between records. Run the builder after changes. It validates the paper-to-reference mapping, generates seven topic guides, and writes a sitemap alongside the main page.
+
+The baseline finder uses hand-picked examples. The compatibility checker groups by dataset, task, supervision, metric and protocol text. Matching recorded fields does not verify unreported differences such as random seeds. Recheck these tools and the examples in the topic pages when revising the data. The guide runs locally with no search API, sign-in, or tracking scripts.
+
+The [walkthrough](../guide/walkthrough.md) uses the interface as of 14 December 2026. It includes English captions and locally synthesized narration.
+
+Use `python3 scripts/build.py --offline offline` to create the downloadable edition with explicit file paths. The filtered CSV includes the guide URL and the taxonomy DOI, separate from each study’s paper URL.

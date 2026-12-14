@@ -1,0 +1,43 @@
+<section id="tools" aria-labelledby="tools-title">
+  <span id="dataset-comparison" class="tool-anchor"></span>
+  <span id="protocol-check" class="tool-anchor"></span>
+  <div class="row">
+    <div><p class="eyebrow">Research tools</p><h2 id="tools-title">Plan an experiment</h2></div>
+    <div class="actions" role="group" aria-label="Choose a research tool" id="tool-switch" hidden>
+      <button type="button" class="btn" id="open-baseline" aria-pressed="true" aria-controls="baseline-panel">Find baselines</button>
+      <button type="button" class="btn" id="open-datasets" aria-pressed="false" aria-controls="datasets-panel">Compare datasets</button>
+      <button type="button" class="btn" id="open-checker" aria-pressed="false" aria-controls="checker-panel">Check results</button>
+    </div>
+  </div>
+  <noscript><p>Enable JavaScript to match methods and export LaTeX tables. You can still <a href="#tutorial">work through the DISFA example</a> or <a href="#benchmarks">read the benchmark tables</a>.</p></noscript>
+  <div id="baseline-panel" class="tool-panel" aria-labelledby="open-baseline" hidden>
+    <div class="tool-inputs">
+      <label>Prediction target<select id="base-task"></select></label>
+      <label>Dataset<select id="base-dataset"></select></label>
+      <label>Available annotations<select id="base-labels"></select></label>
+    </div>
+    <div id="baseline-results" aria-live="polite" aria-atomic="true"></div>
+    <p class="quiet small">These examples match the labels and task in selected studies. Check the original protocols before training. <a href="#cite">Citing the taxonomy</a></p>
+  </div>
+  <div id="datasets-panel" class="tool-panel" aria-labelledby="open-datasets" hidden>
+    <div class="tool-inputs">
+      <label>First dataset<select id="dataset-a"></select></label>
+      <label>Second dataset<select id="dataset-b"></select></label>
+    </div>
+    <div id="dataset-results" aria-live="polite" aria-atomic="true"></div>
+    <p class="quiet small">Coverage reflects the benchmark tables in this guide. Other tasks and protocols may exist for these datasets.</p>
+  </div>
+  <div id="checker-panel" class="tool-panel" aria-labelledby="open-checker" hidden>
+    <div class="tool-inputs">
+      <label>First published result<select id="check-a"></select></label>
+      <label>Second published result<select id="check-b"></select></label>
+    </div>
+    <div id="check-results" aria-live="polite" aria-atomic="true"></div>
+    <div class="actions">
+      <button type="button" id="tex-pair" class="btn solid">Download LaTeX pair ↓</button>
+      <button type="button" id="tex-group" class="btn">Download first protocol ↓</button>
+      <a href="studies.bib" download>Study references ↓</a>
+    </div>
+    <p class="quiet small">The check uses only the recorded protocol fields. Each LaTeX table includes source URLs and citation keys in comments. Cite the original papers for their scores and the <a href="#cite">review</a> when using its synthesis.</p>
+  </div>
+</section>

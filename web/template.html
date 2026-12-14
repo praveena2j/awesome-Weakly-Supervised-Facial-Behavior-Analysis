@@ -27,26 +27,32 @@
 <meta name="citation_doi" content="10.1109/TAFFC.2026.3677128">
 <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2101.09858">
 <script type="application/ld+json">%%SCHEMA%%</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"How to choose a facial analysis baseline with limited labels","description":"Compare detection and intensity estimation on DISFA using a 2% labelling budget, check protocols and export references.","contentUrl":"%%SITE%%walkthrough.mp4","thumbnailUrl":"%%SITE%%poster.jpg","duration":"PT3M","uploadDate":"2026-12-14","inLanguage":"en"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="tools.css">
 <script src="guide.js" defer></script>
+<script src="tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#library">Skip to papers</a>
 <header><div class="wrap nav"><a class="logo" href="#top"><img alt="" src="mark.svg" width="30" height="30">Facial affect research</a>
-<nav aria-label="On this page"><a href="#library">Papers</a><a href="#benchmarks">Benchmarks</a><a href="#tutorial">Tutorial</a><a href="#cite">Cite</a><a href="%%REPO%%">GitHub ↗</a></nav></div></header>
+<nav aria-label="On this page"><a href="#topics">Guides</a><a href="#tools">Tools</a><a href="#library">Papers</a><a href="#benchmarks">Benchmarks</a><a href="#tutorial">Tutorial</a><a href="#cite">Cite</a><a href="%%REPO%%">GitHub ↗</a></nav></div></header>
 <main id="top">
 <div class="hero"><div class="wrap intro">
 <div><p class="eyebrow">IEEE Transactions on Affective Computing &nbsp; / &nbsp; 2026</p>
 <h1>Weakly Supervised Learning for Facial Affective Behavior Analysis<span>: A Review</span></h1>
 <p class="by"><a href="https://praveena2j.github.io/">R. Gnana Praveen</a> · <a href="https://orcid.org/0009-0000-9439-9910">Patrick Cardinal</a> · <a href="https://orcid.org/0000-0001-6116-7945">Eric Granger</a></p>
 <p class="dek">Choose a baseline for facial expression recognition, action unit detection or intensity estimation using the annotations you have.</p>
-<div class="actions"><a class="btn solid" href="https://arxiv.org/html/2101.09858v7">Read the review ↗</a><a class="btn" href="field-guide.pdf">Field guide ↓</a><a href="#cite">Cite</a></div>
+<div class="actions"><a class="btn solid" href="#tools">Find a baseline →</a><a class="btn" href="https://arxiv.org/html/2101.09858v7">Read the review ↗</a><a class="btn" href="field-guide.pdf">Field guide ↓</a><a href="#walkthrough">▶ Watch 3 min</a></div>
 </div>
 <aside><h2>What labels do you have?</h2><p class="quiet">Select a training signal to find relevant papers.</p>
 %%STRIPS%%
 </aside></div></div>
 <div class="wrap">
+<nav aria-label="Topic guides" id="topics"><p class="eyebrow">Topic guides</p><div>%%TOPICS%%</div></nav>
+%%TOOLS%%
 <section id="library">
-<div class="row"><div><p class="eyebrow">01 &nbsp;/&nbsp; Bibliography</p><h2>Find a paper</h2></div><div class="actions"><a href="methods.csv" download>All papers ↓</a><button id="export" type="button" hidden>Filtered CSV ↓</button></div></div>
+<div class="row"><div><p class="eyebrow">01 &nbsp;/&nbsp; Bibliography</p><h2>Find a paper</h2></div><div class="actions"><a href="methods.csv" download>All CSV ↓</a><a href="studies.bib" download>All BibTeX ↓</a><button id="export" type="button" hidden>Filtered CSV ↓</button></div></div>
 <p class="quiet">%%COUNT%% papers · Updated <time datetime="2026-12-13">13 December 2026</time> · Includes selected work published after the review.</p>
 <form id="filters" hidden>
 <div class="searchrow"><label class="search"><span>Search</span><input type="search" name="q" placeholder="Paper, method, dataset or venue" autocomplete="off"></label>
@@ -56,18 +62,31 @@
 <label>Year<select name="year"><option value="">All years</option>%%YEARS%%</select></label></div>
 <div class="choices"><label><input type="checkbox" name="code" value="1"> With code</label><label><input type="checkbox" name="notes" value="1"> Named dataset</label><button id="reset" type="reset">Clear filters</button><button type="button" id="share">Copy link</button></div>
 </form>
-<div class="row summary"><strong id="count" role="status">%%COUNT%% papers</strong><span>Expand a title for study details</span></div>
+<div id="selection" class="row" hidden>
+<strong id="picked" role="status">0 selected</strong>
+<div class="actions"><button type="button" id="pick-matches">Select matches</button><button type="button" id="clear-picks">Clear selection</button><button type="button" class="btn solid" id="pick-bib">Download BibTeX ↓</button></div>
+</div>
+<div class="row summary"><strong id="count" role="status">%%COUNT%% papers</strong><span>Selections carry across pages and filters</span></div>
 <noscript>All papers are listed below. Enable JavaScript to filter or export a subset.</noscript>
 <div id="list">%%PAPERS%%</div>
 <p id="empty" hidden>No matching papers. Try a shorter search or clear a filter.</p>
 <div class="pager" hidden><button class="btn" id="prev">← Previous</button><span id="page"></span><button class="btn" id="next">Next →</button></div>
-<p class="quiet small">The index assigns one primary setting per entry. A paper can combine several. Dataset notes are selective. Check the original study for its exact split, label budget and use of extra training data. <a href="%%REPO%%/issues/new">Suggest a paper or correction ↗</a></p>
+<p class="quiet small">Cite individual studies for methods and scores. <a href="#cite">Cite the review</a> for the taxonomy or synthesis. The index assigns one primary setting per entry. A paper can combine several. Dataset notes are selective. Check the original study for its exact split, label budget and use of extra training data. <a href="%%REPO%%/issues/new">Suggest a paper or correction ↗</a></p>
 </section>
 <section id="benchmarks"><div class="row"><div><p class="eyebrow">02 &nbsp;/&nbsp; Reported results</p><h2>Compare protocols</h2></div><a href="benchmarks.csv" download>Results CSV ↓</a></div>
 <p class="quiet">These are published results. Match the task, participants, training data and metric before comparing two scores.</p>
 <div id="tabs" class="actions" hidden>%%TABS%%</div>
 %%BENCH%%
 <p class="small quiet">Higher F1, accuracy, Pearson correlation (PCC) and intraclass correlation (ICC) indicate better performance within a matched protocol. Lower mean absolute error (MAE) is better. Values come from the linked tables and have not been independently reproduced.</p>
+</section>
+<section id="walkthrough" aria-labelledby="video-title">
+<div class="row"><div><p class="eyebrow">Video guide &nbsp;/&nbsp; 3 min</p><h2 id="video-title">Two labelled frames in a hundred</h2></div><a href="walkthrough.mp4" download>Download MP4 ↓</a></div>
+<p class="quiet">Follow a DISFA experiment from baseline selection to a comparison table. English captions and synthetic narration.</p>
+<video preload="none" controls playsinline width="1600" height="900" poster="poster.jpg" aria-label="How to choose a facial analysis baseline with limited labels">
+<source src="walkthrough.mp4" type="video/mp4">
+<track kind="captions" srclang="en" src="walkthrough.vtt" label="English">
+<a href="walkthrough.mp4">Watch the video</a></video>
+<details><summary>Read the transcript</summary>%%TRANSCRIPT%%</details>
 </section>
 <section id="tutorial">
 <p class="eyebrow">03 &nbsp;/&nbsp; Practical tutorial</p><h2>Design a fair comparison</h2>
@@ -86,4 +105,6 @@
 </section></div></main>
 <footer><div class="wrap row"><a href="https://praveena2j.github.io/">R. Gnana Praveen</a><a href="%%REPO%%">Source and bibliography ↗</a><a href="#top">Back to top ↑</a></div></footer>
 <script id="records" type="application/json">%%RECORDS%%</script>
+<script id="bench-data" type="application/json">%%BENCHDATA%%</script>
+<script id="bib-data" type="application/json">%%BIBDATA%%</script>
 </body></html>

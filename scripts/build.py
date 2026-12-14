@@ -2,10 +2,13 @@
 import argparse, csv, html, json, re, shutil
 from pathlib import Path
 from urllib.parse import urlsplit
+from topics import build_topics
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
+parser.add_argument('--offline',action='store_true',help='Keep explicit index.html links in the offline edition')
 parser.add_argument('output',type=Path,help='Directory for the generated web files')
-out = parser.parse_args().output
+args = parser.parse_args()
+out = args.output
 out.mkdir(exist_ok=True,parents=True)
 web=root/'web'
 esc=html.escape
@@ -28,6 +31,27 @@ assert all(b['paper_url'] in urls for b in bench)
 schema=json.loads((web/'article.json').read_text())
 site=schema['url']
 repo=schema['subjectOf']['url']
+# The URL is the join key between each study and its curated BibTeX record.
+citations = {}
+for entry in (root/'data/studies.bib').read_text(encoding='utf8').strip().split('\n\n'):
+    key = re.match(r'@\w+\{([a-z0-9]+),', entry)[1]
+    url = re.search(r'  url = \{(.+?)\}', entry)[1]
+    assert url not in citations and entry.count('{') == entry.count('}')
+    citations[url] = {'key': key, 'bib': entry}
+assert set(citations) == urls and len({c['key'] for c in citations.values()}) == len(methods)
+topics = build_topics(out, methods, bench, schema)
+topic_links = ''.join(
+    f'<a href="{slug}/index.html"><span>{esc(name)}</span><span aria-hidden="true">↗</span></a>'
+    for slug,name,_ in topics
+)
+locations = [site] + [site+slug+'/' for slug,_,_ in topics]
+sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+sitemap += [f'  <url><loc>{esc(url)}</loc></url>' for url in locations]
+(out/'sitemap.xml').write_text('\n'.join(sitemap + ['</urlset>', '']), encoding='utf8')
+def inline(data):
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+
 def paper(x):
     r={k:esc(v) for k,v in x.items()}
     t=r['supervision_setting']
@@ -41,7 +65,7 @@ def paper(x):
         info+=f'<a href="{r["protocol_source_url"]}">Protocol source ↗</a>'
     if not info:
         info='This entry is indexed by task and training signal. Check the paper for the dataset, label budget and evaluation setup.'
-    return f"""<div class="item"><details><summary>{r['title']}<span class="meta"><b>{r['venue']} · {r['year']}</b><span class="tag {t}">{t.capitalize()}</span><span>{r['task']} · {r['prediction_family']}</span></span></summary><div class="notes">{info}</div></details><div class="links"><a href="{r['paper_url']}">Paper ↗</a>{code}</div></div>"""
+    return f"""<div class="item"><details><summary>{r['title']}<span class="meta"><b>{r['venue']} · {r['year']}</b><span class="tag {t}">{t.capitalize()}</span><span>{r['task']} · {r['prediction_family']}</span></span></summary><div class="notes">{info}</div></details><div class="links"><label class="pick" hidden><input type="checkbox" aria-label="Select {r['title']}"> Select</label><a href="{r['paper_url']}">Paper ↗</a>{code}</div></div>"""
 buttons,groups=[],[]
 for name in dict.fromkeys(r['dataset'] for r in bench):
     title=esc(name)
@@ -63,8 +87,23 @@ for svg,setting,desc in zip((web/'signals.txt').read_text().splitlines(),['inexa
 def find(term):
     return esc(next(r['paper_url'] for r in methods if term in r['title']))
 parts=dict(TITLE=esc(schema['name']),SCHEMA=json.dumps(schema,ensure_ascii=False),SITE=site,REPO=repo,DOI=schema['@id'],COUNT=str(len(methods)),BIB=esc((root/'survey.bib').read_text().strip()),STRIPS=''.join(strips),YEARS=''.join(f'<option>{y}</option>' for y in sorted({r['year'] for r in methods},reverse=True)),PAPERS='\n'.join(paper(r) for r in methods),TABS=''.join(buttons),BENCH=''.join(groups),KS=find('Knowledge-Spreader'),SC=find('Intensity Estimation with Contrastive Learning'),RECOT=find('ReCoT:'),RECORDS=json.dumps(methods,ensure_ascii=False).replace('<',r'\u003c'))
+chapters = (root/'guide/walkthrough.md').read_text(encoding='utf8').split('## ')[1:]
+parts['TRANSCRIPT'] = ''.join(
+    '<h3>'+esc(block.splitlines()[0])+'</h3><p>'+esc(block.split('\n\n')[1])+'</p>'
+    for block in chapters
+)
+parts.update(TOOLS=(web/'tools.html').read_text(), TOPICS=topic_links,
+             BIBDATA=inline(citations), BENCHDATA=inline(bench))
 result=re.sub(r'%%(\w+)%%',lambda m:parts[m[1]],(web/'template.html').read_text())
 (out/'index.html').write_text(result,encoding='utf8')
-for path in ['web/guide.css','web/guide.js','web/mark.svg','web/preview.png','guide/field-guide.pdf','guide/taxonomy.svg','data/methods.csv','data/benchmarks.csv','survey.bib','survey.ris']:
+for path in ['guide/walkthrough.mp4','guide/walkthrough.vtt','guide/poster.jpg','web/tools.css','web/tools.js','web/topics.css','data/studies.bib','web/guide.css','web/guide.js','web/mark.svg','web/preview.png','guide/field-guide.pdf','guide/taxonomy.svg','data/methods.csv','data/benchmarks.csv','survey.bib','survey.ris']:
     shutil.copyfile(root/path,out/Path(path).name)
 print(f'{len(methods)} entries and {len(bench)} benchmark values written to {out}')
+
+# The online edition links to canonical folder URLs. The downloadable edition
+# keeps file names so links work in a browser without a local server.
+if not args.offline:
+    for page in out.rglob('index.html'):
+        source = page.read_text(encoding='utf8')
+        source = re.sub(r'href="((?:[a-z.-]+/)+)index\.html(?=["?#])', r'href="\1', source)
+        page.write_text(source, encoding='utf8')

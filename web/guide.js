@@ -7,6 +7,7 @@ const params = new URLSearchParams(location.search);
 const size = 10;
 let page = 1;
 let matches = [];
+let shareQuery = "";
 const normalize = s => s.toLowerCase().replace(/fer\+/g, 'ferplus').replace(/[^a-z0-9]+/g, '');
 const searchText = records.map(r => normalize([r.title,r.task,r.task.includes('AU')?'facial action unit':'',r.venue,r.year,r.dataset_notes,r.supervision_setting,r.annotation_budget_notes,r.evaluation_protocol_notes].join(' ')));
 function show(scroll = false) {
@@ -40,8 +41,10 @@ function show(scroll = false) {
   const tab = $('#tabs [aria-pressed="true"]');
   if(tab && tab.dataset.group!=='BP4D') query.set('compare',tab.dataset.group);
   const str = query.toString();
+  shareQuery = str ? "?" + str : "";
   if(location.protocol!=='file:') history.replaceState(null,'',location.pathname+(str?'?'+str:'')+location.hash);
-  if(scroll) $('.summary').scrollIntoView();
+  if(scroll) $('#selection').scrollIntoView();
+  if(!$('#selection').hidden) updateSelection();
 }
 function choose(name) {
   const tabs = Array.from(document.querySelectorAll('#tabs button'));
@@ -64,8 +67,9 @@ $('#next').onclick=()=>{page++;show(true);};
 $('#tabs').onclick=e=>{if(e.target.dataset.group){choose(e.target.dataset.group);show();}};
 $('#export').onclick=()=>{
   const fields=Object.keys(records[0]);
+  const origin=document.querySelector('link[rel=canonical]').href+'#library';
   const quote=v=>'"'+v.replaceAll('"','""')+'"';
-  const csv=[fields,...matches.map(i=>fields.map(k=>records[i][k]))].map(row=>row.map(quote).join(',')).join('\r\n');
+  const csv=[[...fields,'bibliography_url','taxonomy_doi'],...matches.map(i=>[...fields.map(k=>records[i][k]),origin,'10.1109/TAFFC.2026.3677128'])].map(row=>row.map(quote).join(',')).join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv+'\r\n'],{type:'text/csv;charset=utf-8'}));
   a.download='facial-affect-'+matches.length+'-papers.csv';
@@ -79,7 +83,41 @@ async function copyText(button,text) {
   setTimeout(()=>{button.textContent=label;button.disabled=false;},1800);
 }
 $('#copy').onclick=e=>copyText(e.currentTarget,$('#bib').textContent);
-$('#share').onclick=e=>copyText(e.currentTarget,location.origin+location.pathname+location.search+'#library');
+$('#share').onclick=e=>copyText(e.currentTarget,document.querySelector('link[rel=canonical]').href+shareQuery+'#library');
 choose(params.get('compare'));
 for(const id of ['#tabs','#filters','#export','#copy']) $(id).hidden=false;
 show();
+
+// Selection is local to this open page. No researcher queries leave the browser.
+const bibliography = JSON.parse($('#bib-data').textContent);
+const picks = cards.map(card => card.querySelector('.pick input'));
+function updateSelection() {
+  const n = picks.filter(el => el.checked).length;
+  $('#picked').textContent = n+' selected';
+  $('#clear-picks').disabled = $('#pick-bib').disabled = !n;
+  $('#pick-matches').disabled = matches.every(i => picks[i].checked);
+}
+picks.forEach(input => {
+  input.parentElement.hidden = false;
+  input.addEventListener('change',updateSelection);
+});
+$('#selection').hidden = false;
+$('#pick-matches').onclick = () => {
+  matches.forEach(i => {picks[i].checked=true;});
+  updateSelection();
+};
+$('#clear-picks').onclick = () => {
+  picks.forEach(el => {el.checked=false;});
+  updateSelection();
+};
+$('#pick-bib').onclick = () => {
+  const entries = records.filter((row,i) => picks[i].checked).map(row => bibliography[row.paper_url].bib);
+  if (!entries.length) return;
+  const a=document.createElement('a');
+  const header = '% Selected studies from https://praveena2j.github.io/weak-supervision/\n% Cite original studies for methods and results. Review taxonomy: https://doi.org/10.1109/TAFFC.2026.3677128\n\n';
+  a.href=URL.createObjectURL(new Blob([header,entries.join('\n\n'),'\n'],{type:'application/x-bibtex;charset=utf-8'}));
+  a.download='facial-affect-'+entries.length+'-studies.bib';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+updateSelection();
