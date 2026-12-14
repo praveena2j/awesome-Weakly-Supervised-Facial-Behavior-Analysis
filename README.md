@@ -18,11 +18,13 @@ R. Gnana Praveen, Patrick Cardinal, and Eric Granger. *Weakly Supervised Learnin
 
 ## Research tools
 
-[Find a baseline](https://praveena2j.github.io/weak-supervision/#tools) · [Compare datasets](https://praveena2j.github.io/weak-supervision/#dataset-comparison) · [Check a pair of results](https://praveena2j.github.io/weak-supervision/#protocol-check) · [Watch the three-minute walkthrough](https://praveena2j.github.io/weak-supervision/#walkthrough)
+[Find a baseline](https://praveena2j.github.io/weak-supervision/#tools) · [Compare datasets](https://praveena2j.github.io/weak-supervision/#dataset-comparison) · [Check a pair of results](https://praveena2j.github.io/weak-supervision/#protocol-check) · [Watch the three-minute walkthrough](https://praveena2j.github.io/weak-supervision/#walkthrough) · [YouTube](https://youtu.be/QYRzg2wHRVs)
 
 Which approach fits a 2% label budget on DISFA? Compare sparse keyframes for detection with random frames for intensity estimation. Select papers across multiple filters to download BibTeX, or export a LaTeX table for records with matching protocols. [All study references](data/studies.bib) and the [survey citation](survey.bib) are available separately.
 
 **Reading guides** · [Facial expressions](https://praveena2j.github.io/weak-supervision/facial-expression-recognition/) · [Action units](https://praveena2j.github.io/weak-supervision/action-unit-detection/) · [Noisy labels](https://praveena2j.github.io/weak-supervision/noisy-labels/) · [Pain estimation](https://praveena2j.github.io/weak-supervision/pain-estimation/) · [Datasets](https://praveena2j.github.io/weak-supervision/datasets/) · [Benchmarks](https://praveena2j.github.io/weak-supervision/benchmarks/) · [Recent advances](https://praveena2j.github.io/weak-supervision/recent-advances/)
+
+**Hugging Face reading lists** · [Overview](https://huggingface.co/collections/praveena2j/weakly-supervised-facial-behavior-analysis) · [Noisy labels](https://huggingface.co/collections/praveena2j/facial-expression-recognition-with-noisy-labels) · [Action units](https://huggingface.co/collections/praveena2j/semi-supervised-facial-action-unit-detection) · [Pain](https://huggingface.co/collections/praveena2j/weakly-supervised-pain-estimation)
 
 ## Contents
 
